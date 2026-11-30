@@ -118,8 +118,14 @@ class CalculatorView(QWidget):
         self.form.setHorizontalSpacing(10)
         self.form.setVerticalSpacing(6)
         self.form.setFieldGrowthPolicy(QFormLayout.AllNonFixedFieldsGrow)
+        tab = self.calc.auswahl_tabelle
         for f in self.calc.fields:
             self._add_field(f)
+            if tab is not None and f.key == tab.spalten_feld:
+                self.btn_auswahl = QPushButton(tab.knopf)
+                self.btn_auswahl.setToolTip(tab.titel)
+                self.btn_auswahl.clicked.connect(self.auswahl_tabelle)
+                self.form.addRow("", self.btn_auswahl)
         in_card.body.addLayout(self.form)
 
         self.notiz = QPlainTextEdit()
@@ -364,6 +370,25 @@ class CalculatorView(QWidget):
                     txt += f" – <span style='color:{C['error']}'>{rich(fehler[key])}</span>"
                 info.setText(txt)
             info.setVisible(linked)
+
+    # ------------------------------------------------------ Auswahltabelle
+    def auswahl_tabelle(self) -> None:
+        from .auswahl_dialog import MatrixAuswahlDialog
+
+        tab = self.calc.auswahl_tabelle
+        raw = self.calc.defaults() | self.valid_values()
+        dlg = MatrixAuswahlDialog(self.calc, raw[tab.zeilen_feld], raw[tab.spalten_feld], self)
+        if dlg.exec():
+            self.auswahl_uebernehmen(*dlg.auswahl())
+
+    def auswahl_uebernehmen(self, zeile: str, spalte: str) -> None:
+        tab = self.calc.auswahl_tabelle
+        werte = {tab.zeilen_feld: zeile, tab.spalten_feld: spalte}
+        werte = {k: v for k, v in werte.items() if k not in self.links}   # verknüpfte Felder nicht überschreiben
+        self.set_values(self.valid_values() | werte)
+        self._update_visibility()
+        self._mark_stale()
+        self.changed.emit()
 
     # ------------------------------------------------------- Werkstoff
     def pick_material(self) -> None:
