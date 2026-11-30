@@ -579,3 +579,22 @@ def test_favoriten_und_zuletzt(window):
     assert len(abschnitt("Zuletzt verwendet")) == window.MAX_ZULETZT
     window.settings.setValue("ui/zuletzt", [])
     window._rebuild_tree()
+
+
+def test_auswahltabelle_seiltrieb(window):
+    from ingrechner.gui.auswahl_dialog import MatrixAuswahlDialog
+
+    view = window.open_calculator("mb.seiltrieb")
+    assert view.btn_auswahl.isVisibleTo(view)
+    dlg = MatrixAuswahlDialog(view.calc, "L2", "V1", view)
+    assert dlg.table.rowCount() == 4 and dlg.table.columnCount() == 9
+    assert dlg.auswahl() == ("L2", "V1") and "1Am" in dlg.auswahl_label.text()
+    dlg.table.setCurrentCell(2, 6)
+    assert dlg.auswahl() == ("L3", "V3") and "4m" in dlg.auswahl_label.text()
+    dlg.close()
+    view.auswahl_uebernehmen("L3", "V3")
+    assert view._editors["lk"].currentData() == "L3" and view._editors["lz"].currentData() == "V3"
+    assert view.stale_label.isVisibleTo(view)
+    res = view.compute()
+    assert res.ok and any("4m" in m.text for m in res.messages)
+    view.auswahl_uebernehmen("L2", "V1")

@@ -122,6 +122,25 @@ Field = NumberField | ChoiceField | TableField
 
 
 @dataclass
+class MatrixAuswahl:
+    """Auswahltabelle für zwei Auswahlfelder: Zeilen = Optionen von ``zeilen_feld``, Spalten = Optionen von
+    ``spalten_feld``; jede Zelle zeigt das Ergebnis der Kombination (z. B. die Triebwerkgruppe).
+
+    Die Oberfläche bietet dafür eine Schaltfläche an; ein Klick auf eine Zelle setzt beide Felder.
+    """
+
+    titel: str
+    zeilen_feld: str
+    spalten_feld: str
+    zellen: dict[tuple[str, str], str]
+    knopf: str = "Auswahltabelle öffnen …"
+    zeilen_info: dict[str, str] = field(default_factory=dict)    # Erläuterung je Zeilenoption
+    spalten_info: dict[str, str] = field(default_factory=dict)   # Zusatz im Spaltenkopf
+    hinweis: str = ""
+    ergebnis: str = "Ergebnis"                                   # Bezeichnung des Zellinhalts
+
+
+@dataclass
 class Step:
     """Ein Schritt des Rechenwegs: Formel → eingesetzte Werte → Ergebnis."""
 
@@ -186,6 +205,8 @@ class Calculator:
     # Optional (Auswahlfeld, Wert): wird beim Übernehmen eines Werkstoffs gesetzt, z. B. ("werkstoff", "frei"),
     # damit der übernommene Wert statt einer Voreinstellung verwendet wird.
     material_select: tuple[str, str] | None = None
+    # Optional: Auswahltabelle für zwei Auswahlfelder (z. B. Lastkollektiv × Laufzeitklasse)
+    auswahl_tabelle: MatrixAuswahl | None = None
     disclaimer: str = (
         "Vereinfachtes Rechenverfahren. Ergebnisse sind vor Verwendung in "
         "Nachweisen von fachkundiger Stelle gegen die Originalnorm zu prüfen."

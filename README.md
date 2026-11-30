@@ -8,7 +8,7 @@ Systemskizze, Diagramm, PDF-Rechnungsnachweis und Excel/CSV-Export.
 > sind vor Verwendung in Nachweisen von fachkundiger Stelle gegen die jeweilige
 > Originalnorm zu prüfen.
 
-## Stand: Version 0.16.0
+## Stand: Version 0.17.0
 
 **Rechner (Phase 1 und 4)**
 
@@ -178,6 +178,19 @@ Neue Kette **„Getriebeauslegung“**: Antrieb → Übersetzung → Stirnrad �
 | Motor – Energieeffizienz | IE2/IE3/IE4 bzw. Katalogwerte im Teillastvergleich, Energie, Kosten, CO₂, Amortisation |
 
 Neue Kette **„Antrieb mit Asynchronmotor“**: Auswahl → Kenndaten → Anlauf → Zuleitung → Effizienz.
+
+**Seiltriebe nach DIN 15020-1 (Version 0.17, Kategorie Maschinenbau)**
+
+| Rechner | Inhalt |
+|---------|--------|
+| Seiltrieb – Seilzugkraft | Größte Seilzugkraft S aus Nutzlast, Lastaufnahmemittel, Einscherung, einfachem oder Zwillingsflaschenzug, Rollenwirkungsgrad (Wälz-/Gleitlager), Leitrollen, Seileigengewicht |
+| Seiltrieb – Seil- und Rollendurchmesser | **Auswahltabelle** Lastkollektiv × Laufzeitklasse → Triebwerkgruppe 1Em … 5m; d_min = c·√S, Seil-Nenndurchmesser, Biegewechsel, Mindest- und Normdurchmesser (R20) von Seiltrommel, Seilrollen und Ausgleichsrolle, Rillenradius; gefährliche Güter |
+| Seiltrieb – Seiltrommel | Seillänge, Windungen (Sicherheits-/Befestigungswindungen), Rillensteigung, Rillen- und Trommellänge (einfach/Zwilling), Wanddicke aus Ringdruck, Schrägzug ≤ 4°, Trommelmoment, -drehzahl, -leistung; bemaßte Skizze mit den aktuellen Werten |
+
+Neue Kette **„Seiltrieb (DIN 15020)“**: Seilzugkraft → Seil- und Rollendurchmesser → Seiltrommel.
+
+> Die Tabellenwerte der DIN 15020-1 (Triebwerkgruppen, Beiwerte c, h₁, h₂) stammen aus der
+> Fachliteratur und sind vor Verwendung in Nachweisen gegen die Originalnorm zu prüfen.
 
 **Werkzeuge (Phase 2)**
 

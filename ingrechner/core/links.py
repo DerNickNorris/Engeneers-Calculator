@@ -375,6 +375,14 @@ KETTEN = [
               ("et.motoreffizienz", "Motor – Energieeffizienz", {"PN": (0, ERGEBNIS, "PN"),
                                                                   "last": (0, ERGEBNIS, "last")}),
           ]),
+    Kette("Seiltrieb (DIN 15020)", "Seilzugkraft → Seil- und Rollendurchmesser → Seiltrommel", [
+        ("mb.seilzugkraft", "Seiltrieb – Seilzugkraft", {}),
+        ("mb.seiltrieb", "Seiltrieb – Seil- und Rollendurchmesser", {"S": (0, ERGEBNIS, "S")}, {},
+         "Lastkollektiv und Laufzeitklasse über „Auswahltabelle öffnen …“ festlegen."),
+        ("mb.seiltrommel", "Seiltrieb – Seiltrommel", {
+            "d": (1, ERGEBNIS, "d"), "D": (1, ERGEBNIS, "DT"), "S": (0, ERGEBNIS, "S"), "n": (0, EINGABE, "n"),
+            "z": (0, EINGABE, "z"), "H": (0, EINGABE, "H")}),
+    ]),
 ]
 
 
